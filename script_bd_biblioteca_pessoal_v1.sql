@@ -20,7 +20,12 @@ CREATE TABLE usuario (
 -- =========================
 CREATE TABLE autor (
     id_autor INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(255) UNIQUE NOT NULL
+    nome VARCHAR(255) UNIQUE NOT NULL,
+    ano_nascimento YEAR,
+    ano_morte YEAR,
+    apresentacao TEXT,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    data_atualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 -- =========================
@@ -28,7 +33,10 @@ CREATE TABLE autor (
 -- =========================
 CREATE TABLE categoria (
     id_categoria INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(255) UNIQUE NOT NULL
+    nome VARCHAR(255) UNIQUE NOT NULL,
+    descricao TEXT,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    data_atualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 -- =========================
@@ -36,7 +44,12 @@ CREATE TABLE categoria (
 -- =========================
 CREATE TABLE editora (
     id_editora INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(255) UNIQUE NOT NULL
+    nome VARCHAR(255) UNIQUE NOT NULL,
+    cidade VARCHAR(255),
+    estado VARCHAR(255),
+    pais VARCHAR(255),
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    data_atualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 -- =========================
@@ -45,8 +58,7 @@ CREATE TABLE editora (
 CREATE TABLE livro (
     id_livro INT AUTO_INCREMENT PRIMARY KEY,
     titulo VARCHAR(255) NOT NULL,
-    ano_publicacao INT,
-
+    ano_publicacao INT NOT NULL,
     id_autor INT NOT NULL,
     id_categoria INT NOT NULL,
     id_editora INT NOT NULL,
